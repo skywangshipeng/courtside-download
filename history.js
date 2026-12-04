@@ -1,6 +1,5 @@
 const statusLine = document.getElementById('history-status');
 const releaseList = document.getElementById('release-list');
-const platforms = new Map([['ios', 'iPhone 版'], ['mac', 'Mac 版']]);
 
 function showStatus(message) {
   statusLine.textContent = message;
@@ -13,8 +12,8 @@ function packageURL(value) {
   throw new Error('Invalid package URL');
 }
 
-function releaseRow({ platform, version, build, date, downloadURL, manifestURL }) {
-  const title = `${platforms.get(platform)} ${version}（Build ${build}）`;
+function releaseRow({ version, build, date, downloadURL, manifestURL }) {
+  const title = `iPhone 版 ${version}（Build ${build}）`;
   const row = document.createElement('li');
   row.className = 'release-item';
 
@@ -34,11 +33,11 @@ function releaseRow({ platform, version, build, date, downloadURL, manifestURL }
   download.href = packageURL(downloadURL).href;
   download.download = '';
   download.className = 'button outline';
-  download.textContent = platform === 'ios' ? '下载 IPA' : '下载 DMG';
+  download.textContent = '下载 IPA';
   download.setAttribute('aria-label', `${download.textContent} · ${title}`);
   actions.append(download);
 
-  if (platform === 'ios' && manifestURL) {
+  if (manifestURL) {
     const manifest = packageURL(manifestURL);
     if (manifest.protocol !== 'https:') throw new Error('Install manifest must use HTTPS');
     const install = document.createElement('a');
@@ -53,20 +52,13 @@ function releaseRow({ platform, version, build, date, downloadURL, manifestURL }
   return row;
 }
 
-async function loadHistory(platform) {
-  if (!platforms.has(platform)) return;
-
-  const title = platform === 'ios' ? 'iOS 历史版本' : 'Mac 历史版本';
-  document.title = `${title} · CourtSide`;
-  document.getElementById('history-title').textContent = title;
-  document.getElementById('history-options').hidden = true;
-
+async function loadHistory() {
   try {
     const response = await fetch('release-history.json');
     if (!response.ok) throw new Error('Unable to load version history');
-    const releases = (await response.json()).filter(release => release.platform === platform && release.downloadURL);
+    const releases = (await response.json()).filter(release => release.platform === 'ios' && release.downloadURL);
     if (releases.length === 0) {
-      showStatus(`暂无可下载的 ${title}。`);
+      showStatus('暂无可下载的 iOS 历史版本。');
       return;
     }
     releases.sort((first, second) => second.date.localeCompare(first.date));
@@ -77,4 +69,4 @@ async function loadHistory(platform) {
   }
 }
 
-loadHistory(new URLSearchParams(location.search).get('platform'));
+loadHistory();

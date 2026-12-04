@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1e3155">
-  <meta name="description" content="用 CourtSide 复盘回合与技术统计、剪辑精彩好球、记录球拍和穿线手感，按心情切换四大满贯主题。提供 iPhone 和 Mac 版。">
+  <meta name="description" content="用 CourtSide 复盘回合与技术统计、剪辑精彩好球、记录球拍和穿线手感，按心情切换四大满贯主题。提供 iPhone 版。">
   <title>CourtSide · 网球回合剪辑与复盘</title>
   <link rel="icon" href="assets/courtside-icon.png">
   <link rel="stylesheet" href="site.css">
@@ -47,33 +47,20 @@
 
     <section class="download-band" id="download" aria-label="下载">
       <div class="shell download-inner">
-        <div class="download-grid">
-          <article id="iphone" class="package" aria-labelledby="iphone-title">
-            <span class="package-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10 5h4m-3 13.5h2"/></svg></span>
-            <div class="package-head">
-              <h2 id="iphone-title">iPhone 版</h2>
-              <div class="package-meta">
-                <p class="version">当前版本：0.1.0（Build 2）</p>
-                <a class="history-link" href="history.html?platform=ios" aria-label="iOS 历史版本">历史版本</a>
-              </div>
+        <article id="iphone" class="package" aria-labelledby="iphone-title">
+          <span class="package-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10 5h4m-3 13.5h2"/></svg></span>
+          <div class="package-head">
+            <h2 id="iphone-title">iPhone 版</h2>
+            <div class="package-meta">
+              <p class="version">当前版本：0.1.0（Build 2）</p>
+              <a class="history-link" href="history.html" aria-label="iOS 历史版本">历史版本</a>
             </div>
-            <div class="actions">
-              <button class="button outline" type="button" data-open="udid-guide" aria-haspopup="dialog">安装前准备</button>
-              <button class="button primary" type="button" data-open="ios-install" aria-haspopup="dialog">安装 iOS 版</button>
-            </div>
-          </article>
-          <article id="mac" class="package" aria-labelledby="mac-title">
-            <span class="package-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2.5 20h19m-12-4v2m5-2v2"/></svg></span>
-            <div class="package-head">
-              <h2 id="mac-title">Mac 版</h2>
-              <div class="package-meta">
-                <p class="version">当前版本：0.0.1（Build 1）</p>
-                <a class="history-link" href="history.html?platform=mac" aria-label="Mac 历史版本">历史版本</a>
-              </div>
-            </div>
-            <div class="actions"><button class="button outline" type="button" data-open="mac-preview" aria-haspopup="dialog">下载 Mac 版</button></div>
-          </article>
-        </div>
+          </div>
+          <div class="actions">
+            <button class="button outline" type="button" data-open="udid-guide" aria-haspopup="dialog">安装前准备</button>
+            <button class="button primary" type="button" data-open="ios-install" aria-haspopup="dialog">安装 iOS 版</button>
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -99,11 +86,6 @@
       <a class="button primary" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fskywangshipeng.github.io%2Fcourtside-download%2Freleases%2Fios%2F0.1.0-build-2%2Fmanifest.plist">开始安装</a>
       <form method="dialog"><button class="button outline">关闭</button></form>
     </div>
-  </dialog>
-  <dialog id="mac-preview" aria-labelledby="mac-preview-title">
-    <h2 id="mac-preview-title">Mac 版准备发布</h2>
-    <p>签名和公证完成后，这里会提供 0.0.1 的 DMG 下载。</p>
-    <form method="dialog" class="actions"><button class="button outline">关闭</button></form>
   </dialog>
 
   <script>

@@ -112,8 +112,7 @@ button { font: inherit; }
 .button.outline:hover { background: #547fb966; }
 
 .download-band { background: #08172c; }
-.download-inner { padding-block: clamp(1.6rem, 4vw, 3.1rem); }
-.download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.85rem, 2.3vw, 1.55rem); }
+.download-inner { max-width: 38rem; padding-block: clamp(1.6rem, 4vw, 3.1rem); }
 .package {
   display: grid;
   grid-template-columns: 2.75rem minmax(0, 1fr);
@@ -135,8 +134,6 @@ button { font: inherit; }
 
 .history-page { max-width: 48rem; padding-block: clamp(2rem, 6vw, 4rem); }
 .history-page h1 { font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.12; letter-spacing: -.045em; }
-.history-options { margin-top: 1.15rem; }
-.history-options[hidden] { display: none; }
 .release-list { padding: 0; margin: 1.4rem 0 0; list-style: none; }
 .release-list:not([hidden]) { display: grid; gap: .65rem; }
 .release-item {
@@ -179,7 +176,7 @@ dialog form { margin-bottom: 0; }
   .hero-inner { grid-template-columns: minmax(0, 1fr); padding-block: 2.4rem 1.6rem; }
   .hero-copy h1 { font-size: clamp(2.65rem, 10vw, 4.25rem); }
   .hero-copy p { margin-top: .82rem; }
-  .value-list, .download-grid { grid-template-columns: minmax(0, 1fr); }
+  .value-list { grid-template-columns: minmax(0, 1fr); }
   .value-list { row-gap: 1.05rem; }
   .value-list dd { margin-top: .15rem; }
 }
