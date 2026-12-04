@@ -2,6 +2,14 @@
   {
     "platform": "ios",
     "version": "0.1.0",
+    "build": 3,
+    "date": "2026-12-04",
+    "downloadURL": "https://github.com/skywangshipeng/courtside-download/releases/download/ios-0.1.0-build-3/CourtSide-iOS-0.1.0-build-3.ipa",
+    "manifestURL": "releases/ios/0.1.0-build-3/manifest.plist"
+  },
+  {
+    "platform": "ios",
+    "version": "0.1.0",
     "build": 2,
     "date": "2026-12-04",
     "downloadURL": "https://github.com/skywangshipeng/courtside-download/releases/download/ios-0.1.0-build-2/CourtSide-iOS-0.1.0-build-2.ipa",

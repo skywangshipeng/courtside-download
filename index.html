@@ -8,6 +8,7 @@
   <title>CourtSide · 网球回合剪辑与复盘</title>
   <link rel="icon" href="assets/courtside-icon.png">
   <link rel="stylesheet" href="site.css?v=mobile-download">
+  <script src="history.js?v=shared-releases" defer></script>
 </head>
 <body id="top">
   <header class="site-header">
@@ -51,16 +52,17 @@
         <div class="download-info">
           <h2 id="iphone-title">iPhone 版</h2>
           <div class="download-meta">
-            <p class="version">当前版本：0.1.0（Build 3）</p>
+            <p class="version" id="current-version" role="status">正在读取版本…</p>
             <a class="history-link" href="history.html" aria-label="iOS 历史版本">历史版本</a>
           </div>
         </div>
         <div class="actions download-actions">
           <button class="button outline" type="button" data-open="udid-guide" aria-haspopup="dialog">安装前准备</button>
-          <button class="button primary" type="button" data-open="ios-install" aria-haspopup="dialog">安装 iOS 版</button>
+          <button class="button primary" type="button" data-open="ios-install" aria-haspopup="dialog" disabled>安装 iOS 版</button>
         </div>
       </div>
     </section>
+    <noscript><p class="shell">请启用 JavaScript 读取当前 iOS 版本和安装链接。</p></noscript>
   </main>
 
   <dialog id="udid-guide" aria-labelledby="udid-title">
@@ -81,7 +83,7 @@
     <h2 id="ios-title">安装 iOS 版</h2>
     <p>请在已登记的 iPhone 上用 Safari 打开本页，点击「开始安装」。</p>
     <div class="actions">
-      <a class="button primary" href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fskywangshipeng.github.io%2Fcourtside-download%2Freleases%2Fios%2F0.1.0-build-3%2Fmanifest.plist">开始安装</a>
+      <a class="button primary" id="current-install">开始安装</a>
       <form method="dialog"><button class="button outline">关闭</button></form>
     </div>
   </dialog>
