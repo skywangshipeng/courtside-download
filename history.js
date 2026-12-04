@@ -69,6 +69,7 @@ async function loadReleases() {
     const releases = (await response.json()).filter(release => release.platform === 'ios' && release.downloadURL);
     releases.sort((first, second) =>
       second.date.localeCompare(first.date)
+      || (second.publishedAt ?? '').localeCompare(first.publishedAt ?? '')
       || second.version.localeCompare(first.version, 'en', { numeric: true })
       || second.build - first.build
     );
