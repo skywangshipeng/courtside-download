@@ -3,101 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#112d57">
-  <meta name="description" content="CourtSide 网球录像、回合剪辑与 iPhone 试用版安装。">
-  <title>CourtSide · iPhone 试用版</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: #112d57;
-      color: #f6f9ff;
-      line-height: 1.6;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #112d57, #174f8f);
-    }
-
-    main {
-      width: min(100% - 2.5rem, 65rem);
-      margin-inline: auto;
-      padding-block: clamp(3.5rem, 12vh, 9rem);
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      align-items: center;
-      gap: clamp(2.25rem, 7vw, 5.5rem);
-    }
-
-    h1, h2, p { margin: 0; }
-
-    h1 {
-      font-size: clamp(3rem, 9vw, 6.25rem);
-      line-height: 1;
-      letter-spacing: -.065em;
-      margin-bottom: 1.25rem;
-    }
-
-    .summary {
-      font-size: clamp(1.15rem, 3.5vw, 1.55rem);
-      font-weight: 650;
-      margin-bottom: .55rem;
-    }
-
-    .detail {
-      color: #d0e2fa;
-      text-wrap: pretty;
-    }
-
-    .release {
-      background: #0e294e;
-      border: 1px solid #5275a2;
-      border-radius: 1.25rem;
-      padding: clamp(1.25rem, 4vw, 2rem);
-    }
-
-    h2 { font-size: 1.25rem; }
-
-    .version {
-      color: #d0e2fa;
-      font-variant-numeric: tabular-nums;
-      margin-top: .15rem;
-    }
-
-    .status {
-      display: inline-block;
-      margin-block: 1.5rem 1rem;
-      padding: .4rem .7rem;
-      border-radius: .45rem;
-      background: #f4c430;
-      color: #172540;
-      font-size: .9rem;
-      font-weight: 700;
-    }
-
-    @media (max-width: 45rem) {
-      main { grid-template-columns: 1fr; }
-    }
-  </style>
+  <meta name="theme-color" content="#1e3155">
+  <meta name="description" content="用 CourtSide 复盘回合与技术统计、剪辑精彩好球、记录球拍和穿线手感，按心情切换四大满贯主题。提供 iPhone 和 Mac 版。">
+  <title>CourtSide · 网球回合剪辑与复盘</title>
+  <link rel="icon" href="assets/courtside-icon.png">
+  <link rel="stylesheet" href="site.css">
 </head>
-<body>
-  <main>
-    <header>
-      <h1>CourtSide</h1>
-      <p class="summary">网球录像与回合剪辑</p>
-      <p class="detail">在录像里找到每个回合，给关键画面加上文字，再导出想保留的片段。</p>
-    </header>
+<body id="top">
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="#top"><img src="assets/courtside-icon.png" width="42" height="42" alt="">CourtSide</a>
+    </div>
+  </header>
 
-    <section class="release" aria-labelledby="release-title">
-      <h2 id="release-title">iPhone 试用版</h2>
-      <p class="version">0.1.0（Build 1）</p>
-      <p class="status">安装包准备中</p>
-      <p class="detail">发布后，已登记设备可以用 iPhone 的 Safari 打开本页并安装。</p>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title">好球，<br>几下就剪好。</h1>
+          <p>挑出精彩回合，快速剪成集锦，分享你的表现。</p>
+        </div>
+
+        <figure class="studio-preview">
+          <div class="studio-still">
+            <img src="assets/court-editorial.jpg" width="1122" height="1402" alt="俯拍蓝色硬地球场上一名球员正挥拍击球">
+          </div>
+          <div class="timeline" aria-hidden="true">
+            <span></span><span class="selected-clip"></span><span></span><span></span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="value-band" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="visually-hidden">产品介绍</h2>
+      <dl class="shell value-list">
+        <div><dt>回合与技术统计</dt><dd>自动切分回合，多维度技术统计分析。</dd></div>
+        <div><dt>快速剪辑与分享</dt><dd>快速剪出精彩集锦。</dd></div>
+        <div><dt>球拍与穿线记录</dt><dd>管理球拍，记录每次穿线的参数和手感。</dd></div>
+        <div><dt>四大满贯主题随心换</dt><dd>澳网 · 法网 · 温网 · 美网</dd></div>
+      </dl>
+    </section>
+
+    <section class="download-band" id="download" aria-label="下载">
+      <div class="shell download-inner">
+        <div class="download-grid">
+          <article id="iphone" class="package" aria-labelledby="iphone-title">
+            <span class="package-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10 5h4m-3 13.5h2"/></svg></span>
+            <div class="package-head">
+              <h2 id="iphone-title">iPhone 版</h2>
+              <div class="package-meta">
+                <p class="version">当前版本：0.1.0（Build 2）</p>
+                <a class="history-link" href="history.html?platform=ios" aria-label="iOS 历史版本">历史版本</a>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="button outline" type="button" data-open="udid-guide" aria-haspopup="dialog">安装前准备</button>
+              <button class="button primary" type="button" data-open="ios-preview" aria-haspopup="dialog">安装 iOS 版</button>
+            </div>
+          </article>
+          <article id="mac" class="package" aria-labelledby="mac-title">
+            <span class="package-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2.5 20h19m-12-4v2m5-2v2"/></svg></span>
+            <div class="package-head">
+              <h2 id="mac-title">Mac 版</h2>
+              <div class="package-meta">
+                <p class="version">当前版本：0.0.1（Build 1）</p>
+                <a class="history-link" href="history.html?platform=mac" aria-label="Mac 历史版本">历史版本</a>
+              </div>
+            </div>
+            <div class="actions"><button class="button outline" type="button" data-open="mac-preview" aria-haspopup="dialog">下载 Mac 版</button></div>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
+
+  <dialog id="udid-guide" aria-labelledby="udid-title">
+    <h2 id="udid-title">安装前准备</h2>
+    <p>安装前，请在要安装 CourtSide 的 iPhone 上获取 UUID，再发给开发者登记。</p>
+    <h3>如何获取</h3>
+    <ol class="guide-steps">
+      <li>用 <strong>Safari</strong> 打开蒲公英的 UDID 工具，按网页提示允许下载描述文件。</li>
+      <li>打开 iPhone 的「设置」，点 Apple 账户下方的<strong>「已下载描述文件」</strong>，然后按提示安装。系统可能会要求输入锁屏密码。</li>
+      <li>回到蒲公英页面，复制显示的 <strong>UDID</strong>。</li>
+    </ol>
+    <div class="actions">
+      <a class="button primary" href="https://www.pgyer.com/tools/udid" target="_blank" rel="noopener">打开蒲公英工具</a>
+      <form method="dialog"><button class="button outline">关闭</button></form>
+    </div>
+  </dialog>
+  <dialog id="ios-preview" aria-labelledby="ios-title">
+    <h2 id="ios-title">iPhone 版准备发布</h2>
+    <p>安装链接就绪后，用已登记的 iPhone 在 Safari 打开本页，点「安装 iOS 版」，再在系统提示中确认。</p>
+    <form method="dialog" class="actions"><button class="button outline">关闭</button></form>
+  </dialog>
+  <dialog id="mac-preview" aria-labelledby="mac-preview-title">
+    <h2 id="mac-preview-title">Mac 版准备发布</h2>
+    <p>签名和公证完成后，这里会提供 0.0.1 的 DMG 下载。</p>
+    <form method="dialog" class="actions"><button class="button outline">关闭</button></form>
+  </dialog>
+
+  <script>
+    document.querySelectorAll('[data-open]').forEach(button => {
+      button.addEventListener('click', () => document.getElementById(button.dataset.open).showModal());
+    });
+  </script>
 </body>
 </html>
