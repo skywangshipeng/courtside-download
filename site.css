@@ -111,24 +111,30 @@ button { font: inherit; }
 .button.outline { color: var(--ink); background: #355d9838; border-color: #a2bce5; }
 .button.outline:hover { background: #547fb966; }
 
-.download-band { background: #08172c; }
-.download-inner { max-width: 38rem; padding-block: clamp(1.6rem, 4vw, 3.1rem); }
-.package {
+.download-band { background: linear-gradient(110deg, #173a63, #102746 72%); }
+.download-inner {
+  max-width: 54rem;
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  align-content: start;
-  align-items: start;
-  gap: .95rem .85rem;
-  padding: clamp(1rem, 2.5vw, 1.7rem);
-  border-radius: .72rem;
-  background: #193759;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(.85rem, 2.4vw, 1.45rem);
+  padding-block: clamp(2rem, 4.8vw, 3.8rem);
 }
-.package h2 { font-size: clamp(1.45rem, 3vw, 1.9rem); letter-spacing: -.025em; line-height: 1.27; }
-.package-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: .12rem .7rem; margin-top: .2rem; }
+.download-info h2 { font-size: clamp(1.6rem, 3.2vw, 2.15rem); letter-spacing: -.04em; line-height: 1.15; }
+.download-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .8rem; margin-top: .4rem; }
 .version { color: var(--muted); font-size: .93rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.package-icon { height: 2.75rem; display: grid; place-items: center; color: var(--gold); background: #a8caff18; border-radius: .5rem; }
-.package-icon svg { width: 1.35rem; height: 1.35rem; }
-.package .actions { grid-column: 2; }
+.download-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(2.6rem, 5vw, 3.6rem);
+  aspect-ratio: 1;
+  border-radius: .7rem;
+  color: var(--gold);
+  background: #b6d7ff1a;
+}
+.download-icon svg { width: 56%; height: 56%; }
+.download-actions .button { min-height: 3rem; }
+
 .history-link { color: #b2c7e3; font-size: .86rem; text-decoration-color: #b2c7e38c; white-space: nowrap; }
 .history-link:hover { color: var(--ink); }
 
@@ -179,5 +185,7 @@ dialog form { margin-bottom: 0; }
   .value-list { grid-template-columns: minmax(0, 1fr); }
   .value-list { row-gap: 1.05rem; }
   .value-list dd { margin-top: .15rem; }
+  .download-inner { grid-template-columns: auto minmax(0, 1fr); align-items: start; row-gap: 1.15rem; }
+  .download-actions { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
