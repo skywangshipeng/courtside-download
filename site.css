@@ -141,19 +141,23 @@ button { font: inherit; }
 .history-page { max-width: 48rem; padding-block: clamp(2rem, 6vw, 4rem); }
 .history-page h1 { font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.12; letter-spacing: -.045em; }
 .release-list { padding: 0; margin: 1.4rem 0 0; list-style: none; }
-.release-list:not([hidden]) { display: grid; gap: .65rem; }
-.release-item {
+.release-list:not([hidden]) { display: grid; gap: .9rem; }
+.release-item { padding: clamp(.95rem, 3vw, 1.4rem); border-radius: .6rem; background: var(--panel); }
+.release-heading {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: .65rem 1rem;
-  padding: .9rem 1rem;
-  border-radius: .45rem;
-  background: var(--panel);
 }
 .release-item h2 { font-size: 1.15rem; }
+.release-heading time { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.release-heading .button { font-size: .88rem; }
 .release-item p, .history-status { color: var(--muted); }
+.release-notes { margin: .9rem 0 0; padding: .85rem 0 0 1.2rem; border-top: 1px solid #91b8ed38; color: var(--muted); }
+.release-notes li + li { margin-top: .55rem; }
+.release-notes li::marker { color: var(--gold); }
+.release-notes strong { color: var(--ink); }
 .history-status { margin-top: 1.15rem; }
 
 dialog {
