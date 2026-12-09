@@ -7,28 +7,25 @@ function showStatus(message) {
   statusLine.hidden = false;
 }
 
-function packageURL(value) {
-  const url = new URL(value, document.baseURI);
-  if (url.protocol === 'https:' || url.origin === location.origin) return url;
-  throw new Error('Invalid package URL');
-}
-
 function versionLabel({ version, build }) {
   return `${version}（Build ${build}）`;
 }
 
 function installURL(manifestURL) {
-  const manifest = packageURL(manifestURL);
+  const base = location.protocol === 'https:' ? document.baseURI : 'https://skywangshipeng.github.io/courtside-download/';
+  const manifest = new URL(manifestURL, base);
   if (manifest.protocol !== 'https:') throw new Error('Install manifest must use HTTPS');
   return `itms-services://?action=download-manifest&url=${encodeURIComponent(manifest.href)}`;
 }
 
 function releaseRow(release) {
-  const { date, downloadURL, manifestURL } = release;
+  const { date, manifestURL, notes = [] } = release;
   const title = `iPhone 版 ${versionLabel(release)}`;
   const row = document.createElement('li');
   row.className = 'release-item';
 
+  const header = document.createElement('div');
+  header.className = 'release-heading';
   const details = document.createElement('div');
   const heading = document.createElement('h2');
   heading.textContent = title;
@@ -38,41 +35,39 @@ function releaseRow(release) {
   time.textContent = date;
   dateLine.append(time);
   details.append(heading, dateLine);
+  header.append(details);
 
-  const actions = document.createElement('div');
-  actions.className = 'actions';
-  const download = document.createElement('a');
-  download.href = packageURL(downloadURL).href;
-  download.download = '';
-  download.className = 'button outline';
-  download.textContent = '下载 IPA';
-  download.setAttribute('aria-label', `${download.textContent} · ${title}`);
-  actions.append(download);
+  const install = document.createElement('a');
+  install.href = installURL(manifestURL);
+  install.className = 'button outline';
+  install.textContent = '安装此版本';
+  install.setAttribute('aria-label', `${install.textContent} · ${title}`);
+  header.append(install);
+  row.append(header);
 
-  if (manifestURL) {
-    const install = document.createElement('a');
-    install.href = installURL(manifestURL);
-    install.className = 'button primary';
-    install.textContent = '安装 iOS 版';
-    install.setAttribute('aria-label', `${install.textContent} · ${title}`);
-    actions.prepend(install);
+  if (notes.length) {
+    const changes = document.createElement('ul');
+    changes.className = 'release-notes';
+    for (const note of notes) {
+      const item = document.createElement('li');
+      if (note.label) {
+        const label = document.createElement('strong');
+        label.textContent = note.label;
+        item.append(label, '　');
+      }
+      item.append(note.text);
+      changes.append(item);
+    }
+    row.append(changes);
   }
-
-  row.append(details, actions);
   return row;
 }
 
 async function loadReleases() {
   try {
-    const response = await fetch('release-history.json');
+    const response = await fetch('release-history.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Unable to load version history');
-    const releases = (await response.json()).filter(release => release.platform === 'ios' && release.downloadURL);
-    releases.sort((first, second) =>
-      second.date.localeCompare(first.date)
-      || (second.publishedAt ?? '').localeCompare(first.publishedAt ?? '')
-      || second.version.localeCompare(first.version, 'en', { numeric: true })
-      || second.build - first.build
-    );
+    const releases = (await response.json()).filter(release => release.platform === 'ios' && release.manifestURL);
 
     if (currentVersion) {
       const latest = releases[0];
@@ -86,7 +81,7 @@ async function loadReleases() {
       }
       currentVersion.textContent = `当前版本：${versionLabel(latest)}`;
     } else if (releases.length === 0) {
-      showStatus('暂无可下载的 iOS 历史版本。');
+      showStatus('暂无 iOS 历史版本。');
     } else {
       releaseList.replaceChildren(...releases.map(releaseRow));
       releaseList.hidden = false;
