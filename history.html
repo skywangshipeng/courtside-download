@@ -2,24 +2,58 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06172c">
   <title>iOS 历史版本 · CourtSide</title>
   <link rel="icon" href="assets/courtside-icon.png">
-  <link rel="stylesheet" href="site.css?v=version-notes">
-  <script src="history.js?v=version-notes" defer></script>
+  <link rel="stylesheet" href="site.css?v=court-1">
+  <script src="history.js?v=court-1" defer></script>
 </head>
-<body>
-  <header class="site-header">
+<body class="history">
+  <header>
     <nav class="shell" aria-label="主导航">
-      <a class="brand" href="./"><img src="assets/courtside-icon.png" width="32" height="32" alt="">CourtSide</a>
-      <div class="nav-links"><a href="./#download" class="nav-action">返回下载</a></div>
+      <a class="brand" href="./"><img src="assets/courtside-icon.png" width="42" height="42" alt="">CourtSide</a>
+      <div class="links">
+        <a href="./#download">返回下载</a>
+        <button class="guide-link" data-open="udid-guide" aria-haspopup="dialog">安装指南 <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+      </div>
     </nav>
   </header>
   <main class="shell history-page">
     <h1>iOS 历史版本</h1>
-    <p class="history-status" id="history-status" role="status" hidden></p>
-    <ul class="release-list" id="release-list" hidden></ul>
+    <p id="history-status" role="status">正在读取版本…</p>
+    <ul id="release-list" hidden></ul>
     <noscript>请启用 JavaScript 查看历史版本。</noscript>
   </main>
+  <dialog id="ios-install" aria-labelledby="ios-title">
+    <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+    <h2 id="ios-title">安装 iPhone 版</h2>
+    <div class="install-name">
+      <img src="assets/courtside-icon.png" alt="" width="54" height="54">
+      <div><strong>CourtSide</strong><span id="install-version"></span></div>
+    </div>
+    <div class="on-phone">
+      <p>请在已登记的 iPhone 上用 Safari 打开本页，点击「开始安装」后按系统提示确认。</p>
+      <a class="primary" id="current-install">开始安装</a>
+    </div>
+    <div class="on-computer">
+      <img class="qr" width="184" height="184" src="assets/iphone.svg" alt="CourtSide 正式版下载页二维码">
+      <p id="scan-instruction"></p>
+      <button class="secondary copy-url">复制官网链接</button>
+    </div>
+    <button class="help" data-open="udid-guide" aria-haspopup="dialog">首次安装或换了手机？查看安装指南 →</button>
+  </dialog>
+  <dialog id="udid-guide" aria-labelledby="udid-title">
+    <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+    <h2 id="udid-title">安装指南</h2>
+    <p>只需在首次安装或换手机时登记设备。已登记的 iPhone 可直接安装。</p>
+    <ol class="steps">
+      <li><strong>获取设备 UDID</strong>用 iPhone 的 Safari 打开<a href="https://www.pgyer.com/tools/udid" target="_blank" rel="noopener">蒲公英 UDID 工具 ↗</a>，下载描述文件。</li>
+      <li><strong>完成设备登记</strong>在「设置」中打开「已下载描述文件」，核对并安装。返回工具页面，把 UDID 发给开发者。</li>
+      <li><strong>回到官网安装</strong>开发者确认设备已加入安装包后，用 Safari 返回下载页安装。</li>
+    </ol>
+    <button class="secondary" id="guide-done">知道了</button>
+  </dialog>
+  <footer class="shell"><span>© CourtSide</span><a href="./#download">返回下载 ↗</a></footer>
 </body>
 </html>
