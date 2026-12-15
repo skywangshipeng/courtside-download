@@ -2,96 +2,115 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1e3155">
-  <meta name="description" content="用 CourtSide 复盘回合与技术统计、剪辑精彩好球、记录球拍和穿线手感，按心情切换四大满贯主题。提供 iPhone 版。">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06172c">
+  <meta name="description" content="用 CourtSide 在 iPhone 上按回合回看网球录像，查看击球落点与球员统计，剪出精彩集锦。">
   <title>CourtSide · 网球回合剪辑与复盘</title>
   <link rel="icon" href="assets/courtside-icon.png">
-  <link rel="stylesheet" href="site.css?v=mobile-download">
-  <script src="history.js?v=version-notes" defer></script>
+  <link rel="stylesheet" href="site.css?v=court-1">
+  <script defer src="history.js?v=court-1"></script>
+  <script defer src="showcase.js?v=court-1"></script>
 </head>
 <body id="top">
-  <header class="site-header">
-    <div class="shell">
+  <header>
+    <nav class="shell" aria-label="主导航">
       <a class="brand" href="#top"><img src="assets/courtside-icon.png" width="42" height="42" alt="">CourtSide</a>
-    </div>
+      <div class="links">
+        <a class="features-link" href="#experience" data-feature="0">功能预览</a>
+        <a href="history.html">历史版本</a>
+        <button class="guide-link" data-open="udid-guide" aria-haspopup="dialog">安装指南 <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+      </div>
+    </nav>
   </header>
-
   <main>
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="download" aria-labelledby="title">
+      <div class="scene">
+        <div class="photo">
+          <img src="assets/court-editorial.jpg" alt="蓝色硬地球场上，球员正在正手击球" width="1122" height="1402" fetchpriority="high">
+          <svg class="trajectory" viewBox="0 0 1122 1402" aria-hidden="true">
+            <path d="M635 551 Q774 448 851 625" stroke="#ffda49" stroke-dasharray="9 9" stroke-width="3" fill="none"/>
+            <ellipse cx="851" cy="625" rx="23" ry="12" stroke="#ffdf52" stroke-width="2" fill="#ffda4933"/>
+            <ellipse cx="851" cy="625" rx="7" ry="4.5" fill="#ffdf52"/>
+          </svg>
+        </div>
+        <div class="shade"></div>
+      </div>
       <div class="shell hero-inner">
-        <div class="hero-copy">
-          <h1 id="hero-title">好球，<br>几下就剪好。</h1>
-          <p>挑出精彩回合，快速剪成集锦，分享你的表现。</p>
+        <div class="copy" id="iphone">
+          <h1 id="title">每个好球，<br>都值得<span>回看。</span></h1>
+          <p class="intro">自动切分网球回合，逐拍查看落点。<br>选出喜欢的片段，一键导出精彩集锦。</p>
+          <div class="actions">
+            <button class="primary" data-open="ios-install" aria-haspopup="dialog" disabled>
+              <svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.06 12.61c-.03-2.6 2.13-3.86 2.23-3.92-1.22-1.78-3.1-2.03-3.76-2.05-1.58-.17-3.11.94-3.91.94-.82 0-2.06-.92-3.4-.89-1.72.03-3.34 1.03-4.22 2.56-1.83 3.17-.47 7.83 1.28 10.39.88 1.25 1.9 2.65 3.24 2.6 1.31-.05 1.8-.84 3.38-.84 1.56 0 2.02.84 3.39.81 1.4-.02 2.29-1.25 3.13-2.52 1.01-1.44 1.41-2.86 1.43-2.93-.03-.01-2.76-1.06-2.79-4.15zM14.49 4.95c.71-.88 1.21-2.08 1.08-3.29-1.03.05-2.32.71-3.06 1.58-.65.76-1.23 2.01-1.08 3.16 1.16.09 2.34-.57 3.06-1.45z"/></svg>
+              安装 iPhone 版
+              <span class="qr-symbol" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM21 15v3m-6 3h3m3 0h.01"/></svg>
+              </span>
+            </button>
+            <button class="mobile-guide" data-open="udid-guide" aria-haspopup="dialog">安装指南</button>
+          </div>
+          <div class="meta"><span id="current-version" role="status">正在读取版本…</span><a href="history.html" id="updates" hidden>更新内容 <span aria-hidden="true">→</span></a></div>
         </div>
-
-        <figure class="studio-preview">
-          <div class="studio-still">
-            <img src="assets/court-editorial.jpg" width="1122" height="1402" alt="俯拍蓝色硬地球场上一名球员正挥拍击球">
-          </div>
-          <div class="timeline" aria-hidden="true">
-            <span></span><span class="selected-clip"></span><span></span><span></span>
-          </div>
-        </figure>
+        <button class="view-switch" aria-pressed="true" title="显示或隐藏示意线路">
+          <svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/><path class="off" d="m3 3 18 18"/></svg>轨迹示意
+        </button>
       </div>
     </section>
-
-    <section class="value-band" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title" class="visually-hidden">产品介绍</h2>
-      <dl class="shell value-list">
-        <div><dt>回合与技术统计</dt><dd>自动切分回合，多维度技术统计分析。</dd></div>
-        <div><dt>快速剪辑与分享</dt><dd>快速剪出精彩集锦。</dd></div>
-        <div><dt>球拍与穿线记录</dt><dd>管理球拍，记录每次穿线的参数和手感。</dd></div>
-        <div><dt>四大满贯主题随心换</dt><dd>澳网 · 法网 · 温网 · 美网</dd></div>
-      </dl>
+    <section id="experience" class="shell features" aria-label="功能预览">
+      <button data-feature="0">
+        <svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="4"/><path d="M13 11v10l8-5z"/></svg>
+        <strong>回合剪辑</strong><span>按回合重播，微调起止点</span>
+      </button>
+      <button data-feature="1">
+        <svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="2"/><path d="M2 10h28M2 22h28M16 6v20M9 10v12M23 10v12M9 16h14"/><circle cx="26" cy="13" r="2.8" fill="currentColor" stroke="none"/></svg>
+        <strong>落点分布</strong><span>逐拍查看击球点和落点</span>
+      </button>
+      <button data-feature="2">
+        <svg viewBox="0 0 32 32"><path d="M3 4v23h26M9 21v-7m7 7V5m7 16V10" stroke-width="2.4"/></svg>
+        <strong>球员统计</strong><span>分开看整场与个人表现</span>
+      </button>
+      <button data-feature="3">
+        <svg viewBox="0 0 32 32"><ellipse cx="20" cy="11.5" rx="8.2" ry="10.8" transform="rotate(43 20 11.5)"/><path d="m3 29 9-9m-3 3 2-9m-2 9 10-2M2 28l2 2m11-19 6 6m-3-9 6 6"/></svg>
+        <strong>球包管理</strong><span>记录球拍、磅数与手感</span>
+      </button>
     </section>
-
-    <section class="download-band" id="download" aria-label="下载">
-      <div class="shell download-inner" id="iphone">
-        <span class="download-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10 5h4m-3 13.5h2"/></svg></span>
-        <div class="download-info">
-          <h2 id="iphone-title">iPhone 版</h2>
-          <div class="download-meta">
-            <p class="version" id="current-version" role="status">正在读取版本…</p>
-            <a class="history-link" href="history.html" aria-label="iOS 历史版本">历史版本</a>
-          </div>
-        </div>
-        <div class="actions download-actions">
-          <button class="button outline" type="button" data-open="udid-guide" aria-haspopup="dialog">安装前准备</button>
-          <button class="button primary" type="button" data-open="ios-install" aria-haspopup="dialog" disabled>安装 iOS 版</button>
-        </div>
-      </div>
-    </section>
-    <noscript><p class="shell">请启用 JavaScript 读取当前 iOS 版本和安装链接。</p></noscript>
+    <noscript>请启用 JavaScript 查看版本和安装指南。</noscript>
   </main>
-
-  <dialog id="udid-guide" aria-labelledby="udid-title">
-    <h2 id="udid-title">安装前准备</h2>
-    <p>安装前，请在要安装 CourtSide 的 iPhone 上获取 UUID，再发给开发者登记。</p>
-    <h3>如何获取</h3>
-    <ol class="guide-steps">
-      <li>用 <strong>Safari</strong> 打开蒲公英的 UDID 工具，按网页提示允许下载描述文件。</li>
-      <li>打开 iPhone 的「设置」，点 Apple 账户下方的<strong>「已下载描述文件」</strong>，然后按提示安装。系统可能会要求输入锁屏密码。</li>
-      <li>回到蒲公英页面，复制显示的 <strong>UDID</strong>。</li>
-    </ol>
-    <div class="actions">
-      <a class="button primary" href="https://www.pgyer.com/tools/udid" target="_blank" rel="noopener">打开蒲公英工具</a>
-      <form method="dialog"><button class="button outline">关闭</button></form>
-    </div>
-  </dialog>
   <dialog id="ios-install" aria-labelledby="ios-title">
-    <h2 id="ios-title">安装 iOS 版</h2>
-    <p>请在已登记的 iPhone 上用 Safari 打开本页，点击「开始安装」。</p>
-    <div class="actions">
-      <a class="button primary" id="current-install">开始安装</a>
-      <form method="dialog"><button class="button outline">关闭</button></form>
+    <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+    <h2 id="ios-title">安装 iPhone 版</h2>
+    <div class="install-name">
+      <img src="assets/courtside-icon.png" alt="" width="54" height="54">
+      <div><strong>CourtSide</strong><span id="install-version"></span></div>
     </div>
+    <div class="on-phone">
+      <p>请在已登记的 iPhone 上用 Safari 打开本页，点击「开始安装」后按系统提示确认。</p>
+      <a class="primary" id="current-install">开始安装</a>
+    </div>
+    <div class="on-computer">
+      <img class="qr" width="184" height="184" src="assets/iphone.svg" alt="CourtSide 正式版下载页二维码">
+      <p id="scan-instruction"></p>
+      <button class="secondary copy-url">复制官网链接</button>
+    </div>
+    <button class="help" data-open="udid-guide" aria-haspopup="dialog">首次安装或换了手机？查看安装指南 →</button>
   </dialog>
-
-  <script>
-    document.querySelectorAll('[data-open]').forEach(button => {
-      button.addEventListener('click', () => document.getElementById(button.dataset.open).showModal());
-    });
-  </script>
+  <dialog id="udid-guide" aria-labelledby="udid-title">
+    <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+    <h2 id="udid-title">安装指南</h2>
+    <p>只需在首次安装或换手机时登记设备。已登记的 iPhone 可直接安装。</p>
+    <ol class="steps">
+      <li><strong>获取设备 UDID</strong>用 iPhone 的 Safari 打开<a href="https://www.pgyer.com/tools/udid" target="_blank" rel="noopener">蒲公英 UDID 工具 ↗</a>，下载描述文件。</li>
+      <li><strong>完成设备登记</strong>在「设置」中打开「已下载描述文件」，核对并安装。返回工具页面，把 UDID 发给开发者。</li>
+      <li><strong>回到官网安装</strong>开发者确认设备已加入安装包后，用 Safari 返回下载页安装。</li>
+    </ol>
+    <button class="secondary" id="guide-done">知道了</button>
+  </dialog>
+  <footer class="shell"><span>© CourtSide</span><a href="history.html">iOS 历史版本 ↗</a></footer>
+  <dialog id="preview" aria-labelledby="preview-title">
+    <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+    <div id="demo" aria-hidden="true"></div>
+    <div class="demo-body" aria-live="polite"><h2 id="preview-title"></h2><p></p></div>
+    <div class="pager"><button aria-label="上一项">←</button><span></span><button aria-label="下一项">→</button></div>
+  </dialog>
 </body>
 </html>
