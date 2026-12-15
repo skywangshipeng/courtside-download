@@ -22,7 +22,7 @@ const previews = [
   },
   {
     title: '落点分布',
-    description: '回看时，小球场会逐拍累积击球点和落点，并强调当前一拍。打开统计里的「落点」，可以查看整场分布。',
+    description: '回放时点「3D」查看估算的飞行轨迹。在「统计」的「落点」页，点选落点就能回看那一拍。',
     art: `
       <rect x="56" y="38" width="328" height="164" rx="3" fill="#19689b"/>
       <path d="M56 38h328v164H56zM56 59h328M56 181h328M132 59v122M308 59v122M132 120h176M220 34v172" fill="none" stroke="#fff" stroke-width="1.4"/>
