@@ -1,10 +1,17 @@
+import { setupFlight } from './flight.js?v=1';
+
 const toggle = document.querySelector('.view-switch');
 toggle.onclick = () => {
   const hidden = document.querySelector('.scene').classList.toggle('no-path');
   toggle.setAttribute('aria-pressed', String(!hidden));
 };
 
+const flight = setupFlight();
 const previews = [
+  {
+    title: '3D 轨迹',
+    description: '回放时点「3D」，从不同角度看球如何过网、落地和反弹。轨迹由录像估算，导出时也能叠加在画面上。'
+  },
   {
     title: '回合剪辑',
     description: '点选回合后，进度条只显示这一段。拖动胶片两端微调起止点，收藏好球，再把集锦存入相册。',
@@ -22,7 +29,7 @@ const previews = [
   },
   {
     title: '落点分布',
-    description: '回放时点「3D」查看估算的飞行轨迹。在「统计」的「落点」页，点选落点就能回看那一拍。',
+    description: '在「统计」里查看整场或个人的落点分布。点一下落点，就能回看那一拍。',
     art: `
       <rect x="56" y="38" width="328" height="164" rx="3" fill="#19689b"/>
       <path d="M56 38h328v164H56zM56 59h328M56 181h328M132 59v122M308 59v122M132 120h176M220 34v172" fill="none" stroke="#fff" stroke-width="1.4"/>
@@ -60,7 +67,14 @@ let index = 0;
 function showFeature(n) {
   index = (n + previews.length) % previews.length;
   const feature = previews[index];
-  preview.querySelector('#demo').innerHTML = `<svg class="illustration" viewBox="0 0 440 240">${feature.art}</svg>`;
+  const demo = preview.querySelector('#demo');
+  demo.hidden = !feature.art;
+  if (feature.art) {
+    flight.stop();
+    demo.innerHTML = `<svg class="illustration" viewBox="0 0 440 240">${feature.art}</svg>`;
+  } else {
+    flight.start();
+  }
   preview.querySelector('h2').textContent = feature.title;
   preview.querySelector('p').textContent = feature.description;
   preview.querySelector('.pager span').textContent = `功能示意　${index + 1} / ${previews.length}`;
@@ -73,6 +87,7 @@ document.querySelectorAll('[data-feature]').forEach(button => {
     preview.showModal();
   };
 });
+preview.onclose = flight.stop;
 steps[0].onclick = () => showFeature(index - 1);
 steps[1].onclick = () => showFeature(index + 1);
 preview.onkeydown = event => {
