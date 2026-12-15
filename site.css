@@ -62,7 +62,7 @@ h1 span {color:var(--gold)}
 .view-switch {position:absolute;right:0;bottom:60px;gap:8px;color:white;padding:9px 15px;border-radius:28px;border:1px solid #d9edff4d;font-size:14px;background:#021b3c8a;backdrop-filter:blur(12px)}
 .view-switch[aria-pressed=true] svg {color:var(--gold)}
 .view-switch[aria-pressed=true] .off {display:none}
-.features {display:grid;grid-template-columns:repeat(4,1fr);padding:clamp(29px,4.4vh,57px) 0;border-top:1px solid var(--line)}
+.features {display:grid;grid-template-columns:repeat(4,1fr);padding:clamp(29px,4.4vh,57px) 0}
 .features button {position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:4px 0 4px clamp(20px,3.4vw,52px)}
 .features button:first-child {padding-left:0}
 .features button+button {border-left:1px solid var(--line)}
@@ -194,4 +194,42 @@ dialog .primary,dialog .secondary {width:100%;margin:24px 0 0;min-height:48px;fo
 @media(prefers-reduced-motion:reduce){
   html {scroll-behavior:auto}
   *,*::before,*::after {animation:none!important;transition:none!important}
+}
+
+/* Interactive rally preview */
+.flight-card {
+  width:100%;display:flex;align-items:center;justify-content:space-evenly;
+  background:radial-gradient(ellipse at 70% 75%,#13426a,transparent 64%),linear-gradient(105deg,#0f2b49,#0a203b);
+  border:1px solid var(--line);border-radius:22px;overflow:hidden;text-align:left;
+}
+.flight-copy {display:grid;justify-items:start;gap:4px;padding:22px 0;color:#c3d6ec;font-size:16px}
+.flight-copy strong {color:white;font-size:clamp(26px,2.35vw,34px);letter-spacing:-.025em;line-height:1.3}
+.play-demo {display:flex;align-items:center;gap:6px;color:var(--gold);font-weight:650;font-size:15px;margin-top:11px}
+.play-demo svg:not(.apple) {width:17px;height:17px}
+.flight-card canvas {display:block;width:min(47%,400px);margin:-5px 0}
+@media(hover:hover){
+  .flight-card:hover {border-color:#ffda4980}
+  .flight-card:hover .play-demo {text-decoration:underline;text-underline-offset:5px}
+}
+#flight {background:radial-gradient(ellipse at 50% 60%,#184a75,transparent 70%),#0a1f39;padding:20px 0 16px}
+#flight canvas {display:block;width:100%}
+.shot-label {display:flex;gap:12px;align-items:center;padding-left:6%;font-size:13px;color:var(--soft);height:32px}
+.shot-label strong {color:#d0f461;font-size:16px;font-variant-numeric:tabular-nums}
+.flight-controls,.flight-controls [role=group] {display:flex;align-items:center}
+.flight-controls {gap:12px;justify-content:center;padding:4px 12px 0}
+.flight-controls [role=group] {background:#041529bb;padding:3px;border-radius:24px}
+.flight-controls button {height:40px;border-radius:22px;padding:0 clamp(10px,4vw,21px);font-size:14px;font-weight:600;color:#c2d8ef}
+.flight-controls [aria-pressed=true] {background:#244c74;color:white}
+.flight-controls .playback {width:42px;height:42px;color:#07182e;background:var(--gold);padding:0;display:grid;place-items:center}
+.playback::before {content:"";border:solid transparent;border-width:8px 0 8px 13px;border-left-color:currentColor;margin-left:3px}
+.playback.playing::before {width:6px;height:15px;border:solid currentColor;border-width:0 4px;margin:0}
+@media(max-width:720px){
+  .flight-card {padding:0 0 0 5%;border-radius:18px;justify-content:space-between}
+  .flight-copy {font-size:12px;padding:16px 0;flex:none}
+  .flight-copy strong {font-size:22px}
+  .flight-copy>span:first-of-type {max-width:7.5em}
+  .play-demo {font-size:13px;margin-top:6px}
+  .flight-card canvas {width:59%;margin:0 2% 0 0}
+  .flight-controls {gap:7px;padding-inline:4px}
+  .flight-controls button {font-size:13px;padding-inline:10px}
 }
