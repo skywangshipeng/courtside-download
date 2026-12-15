@@ -7,9 +7,9 @@
   <meta name="description" content="用 CourtSide 在 iPhone 上按回合回看网球录像，查看 3D 轨迹、击球落点与球员统计，剪出精彩集锦。">
   <title>CourtSide · 网球回合剪辑与复盘</title>
   <link rel="icon" href="assets/courtside-icon.png">
-  <link rel="stylesheet" href="site.css?v=court-2">
+  <link rel="stylesheet" href="site.css?v=court-3">
   <script defer src="history.js?v=court-1"></script>
-  <script type="module" src="showcase.js?v=court-2"></script>
+  <script type="module" src="showcase.js?v=court-3"></script>
 </head>
 <body id="top">
   <header>
@@ -56,33 +56,23 @@
         </button>
       </div>
     </section>
-    <section id="experience" class="shell" aria-label="功能预览">
-      <button class="flight-card" data-feature="0">
-        <span class="flight-copy">
-          <strong>3D 轨迹</strong>
-          <span>切换三个视角，<wbr>看球过网与反弹</span>
-          <span class="play-demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg>播放演示</span>
-        </span>
-        <canvas width="900" height="490" aria-hidden="true"></canvas>
+    <section id="experience" class="shell features" aria-label="功能预览">
+      <button data-feature="0">
+        <svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="4"/><path d="M13 11v10l8-5z"/></svg>
+        <strong>回合剪辑</strong><span>按回合重播，微调起止点</span>
       </button>
-      <div class="features">
-        <button data-feature="1">
-          <svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="4"/><path d="M13 11v10l8-5z"/></svg>
-          <strong>回合剪辑</strong><span>按回合重播，微调起止点</span>
-        </button>
-        <button data-feature="2">
-          <svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="2"/><path d="M2 10h28M2 22h28M16 6v20M9 10v12M23 10v12M9 16h14"/><circle cx="26" cy="13" r="2.8" fill="currentColor" stroke="none"/></svg>
-          <strong>落点分布</strong><span>逐拍查看击球点和落点</span>
-        </button>
-        <button data-feature="3">
-          <svg viewBox="0 0 32 32"><path d="M3 4v23h26M9 21v-7m7 7V5m7 16V10" stroke-width="2.4"/></svg>
-          <strong>球员统计</strong><span>分开看整场与个人表现</span>
-        </button>
-        <button data-feature="4">
-          <svg viewBox="0 0 32 32"><ellipse cx="20" cy="11.5" rx="8.2" ry="10.8" transform="rotate(43 20 11.5)"/><path d="m3 29 9-9m-3 3 2-9m-2 9 10-2M2 28l2 2m11-19 6 6m-3-9 6 6"/></svg>
-          <strong>球包管理</strong><span>记录球拍、磅数与手感</span>
-        </button>
-      </div>
+      <button data-feature="1">
+        <svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="2"/><path d="M2 10h28M2 22h28M16 6v20M9 10v12M23 10v12M9 16h14"/><circle cx="26" cy="13" r="2.8" fill="currentColor" stroke="none"/></svg>
+        <strong>落点分布</strong><span>查看落点与 3D 轨迹</span>
+      </button>
+      <button data-feature="2">
+        <svg viewBox="0 0 32 32"><path d="M3 4v23h26M9 21v-7m7 7V5m7 16V10" stroke-width="2.4"/></svg>
+        <strong>球员统计</strong><span>分开看整场与个人表现</span>
+      </button>
+      <button data-feature="3">
+        <svg viewBox="0 0 32 32"><ellipse cx="20" cy="11.5" rx="8.2" ry="10.8" transform="rotate(43 20 11.5)"/><path d="m3 29 9-9m-3 3 2-9m-2 9 10-2M2 28l2 2m11-19 6 6m-3-9 6 6"/></svg>
+        <strong>球包管理</strong><span>记录球拍、磅数与手感</span>
+      </button>
     </section>
     <noscript>请启用 JavaScript 查看版本和安装指南。</noscript>
   </main>
@@ -131,7 +121,13 @@
         </div>
       </div>
     </div>
-    <div class="demo-body" aria-live="polite"><h2 id="preview-title"></h2><p></p></div>
+    <div class="demo-body">
+      <div class="demo-heading">
+        <h2 id="preview-title" aria-live="polite"></h2>
+        <button id="toggle-flight" aria-controls="flight demo" hidden>播放 3D 轨迹</button>
+      </div>
+      <p></p>
+    </div>
     <div class="pager"><button aria-label="上一项">←</button><span></span><button aria-label="下一项">→</button></div>
   </dialog>
 </body>

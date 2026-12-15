@@ -118,7 +118,6 @@ export function setupFlight() {
   const angles = panel.querySelectorAll('[aria-pressed]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let view = 0, time = 0, frame, last;
-  draw(document.querySelector('.flight-card canvas'),0,1.39);
 
   function render() {
     const label = '第 ' + draw(canvas,view,time) + ' 拍';
