@@ -105,7 +105,7 @@ function releaseRow(release, newest) {
   const stamp = element('p', 'Build ' + release.build + '  ·  ');
   stamp.append(date);
   if (mac) stamp.append('  ·  ZIP ' + sizeLabel(release.bytes));
-  if (mac && release.unnotarized) stamp.append('  ·  未公证');
+  if (mac && release.unnotarized) stamp.append('  ·  内部版');
   details.append(heading, stamp);
   const action = element(mac ? 'a' : 'button', mac ? '下载 Mac 版 + Skill' : '安装此版本',
     release === newest ? 'primary' : 'secondary');
@@ -191,7 +191,7 @@ async function loadReleases() {
     if (currentVersion) {
       currentVersion.textContent = latest ? 'v' + latest.version : '暂无可安装的版本';
       document.querySelector('[data-open="ios-install"]').disabled = !latest;
-      macVersion.textContent = mac ? 'v' + mac.version + (mac.preview ? ' 预览版' : mac.unnotarized ? ' · 未公证' : '') : '暂无可下载版本';
+      macVersion.textContent = mac ? 'v' + mac.version + (mac.preview ? ' 预览版' : mac.unnotarized ? ' · 内部版' : '') : '暂无可下载版本';
     } else {
       renderHistory();
       window.onhashchange = renderHistory;
