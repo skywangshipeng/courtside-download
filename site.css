@@ -232,15 +232,9 @@ header nav {position:relative}
 [aria-disabled=true] {opacity:.48;pointer-events:none}
 #mac-guide {width:min(550px,100% - 28px);overflow-wrap:anywhere}
 dialog h2 {color:white}
-.test-notice {margin-top:15px;background:#ffda4912;padding:12px 14px 8px;border-radius:10px;color:#c6d6e8;line-height:1.65;font-size:14px}
-.test-notice p {margin:0;font:inherit}
-.test-notice summary {font-weight:600}
-.test-notice ol {padding-left:1.45em}
-.test-notice li,.test-notice details p {margin-top:9px}
-.test-notice li::marker {color:var(--gold);font-weight:600}
-.test-notice strong {color:white}
-.test-notice details[open] {padding-bottom:5px}
-.steps summary,.test-notice summary {color:var(--gold);cursor:pointer;padding:5px 0}
+.test-notice {background:#ffda4912;padding:10px 14px;border-radius:10px}
+.test-notice strong {color:var(--gold)}
+.steps summary {color:var(--gold);cursor:pointer;padding:5px 0}
 .steps details {font-size:14px}
 .history-page h1 {margin-bottom:24px}
 .route {width:max-content}
