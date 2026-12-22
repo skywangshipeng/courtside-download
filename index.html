@@ -4,76 +4,163 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#06172c">
-  <meta name="description" content="用 CourtSide 在 iPhone 上按回合回看网球录像，查看 3D 轨迹、击球落点与球员统计，剪出精彩集锦。">
-  <title>CourtSide · 网球回合剪辑与复盘</title>
+  <meta name="description" content="CourtSide 网球录像分析。iPhone 快速分析和剪辑回合，Mac 长期管理比赛录像，用 AI 把比分、心得和录像按场次归档。">
+  <title>CourtSide · 网球录像分析、剪辑与比赛库</title>
   <link rel="icon" href="assets/courtside-icon.png">
-  <link rel="stylesheet" href="site.css?v=court-3">
-  <script defer src="history.js?v=court-1"></script>
-  <script type="module" src="showcase.js?v=court-3"></script>
+  <link rel="stylesheet" href="site.css?v=court-12">
+  <script src="history.js?v=court-12" defer></script>
+  <script src="platforms.js?v=8" defer></script>
+  <script type="module" src="showcase.js?v=court-8"></script>
 </head>
 <body id="top">
   <header>
     <nav class="shell" aria-label="主导航">
-      <a class="brand" href="#top"><img src="assets/courtside-icon.png" width="42" height="42" alt="">CourtSide</a>
+      <a class="brand" href="./"><img src="assets/courtside-icon.png" width="38" height="38" alt="">CourtSide</a>
+      <div class="platforms" role="tablist" aria-label="产品版本">
+        <button id="iphone" role="tab" aria-selected="true" aria-controls="phone-panel">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="9" y="3" width="18" height="30" rx="4"/><path d="M15 6.5h6M15 29h6"/></svg>
+          <span>iPhone 版</span>
+        </button>
+        <button id="mac" role="tab" aria-selected="false" aria-controls="mac-panel" tabindex="-1">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="6" width="26" height="19" rx="2.5"/><path d="M2 29h32M16 25h4"/></svg>
+          <span>Mac 版</span>
+        </button>
+      </div>
       <div class="links">
-        <a class="features-link" href="#experience" data-feature="0">功能预览</a>
-        <a href="history.html">历史版本</a>
-        <button class="guide-link" data-open="udid-guide" aria-haspopup="dialog">安装指南 <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+        <a id="all-history" href="history.html#ios">历史版本</a>
       </div>
     </nav>
   </header>
-  <main>
-    <section class="hero" id="download" aria-labelledby="title">
-      <div class="scene">
-        <div class="photo">
-          <img src="assets/court-editorial.jpg" alt="蓝色硬地球场上，球员正在正手击球" width="1122" height="1402" fetchpriority="high">
-          <svg class="trajectory" viewBox="0 0 1122 1402" aria-hidden="true">
-            <path d="M635 551 Q774 448 851 625" stroke="#ffda49" stroke-dasharray="9 9" stroke-width="3" fill="none"/>
-            <ellipse cx="851" cy="625" rx="23" ry="12" stroke="#ffdf52" stroke-width="2" fill="#ffda4933"/>
-            <ellipse cx="851" cy="625" rx="7" ry="4.5" fill="#ffdf52"/>
-          </svg>
-        </div>
-        <div class="shade"></div>
-      </div>
-      <div class="shell hero-inner">
-        <div class="copy" id="iphone">
-          <h1 id="title">每个好球，<br>都值得<span>回看。</span></h1>
-          <p class="intro">自动切分网球回合，逐拍查看落点。<br>选出喜欢的片段，一键导出精彩集锦。</p>
-          <div class="actions">
-            <button class="primary" data-open="ios-install" aria-haspopup="dialog" disabled>
-              <svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.06 12.61c-.03-2.6 2.13-3.86 2.23-3.92-1.22-1.78-3.1-2.03-3.76-2.05-1.58-.17-3.11.94-3.91.94-.82 0-2.06-.92-3.4-.89-1.72.03-3.34 1.03-4.22 2.56-1.83 3.17-.47 7.83 1.28 10.39.88 1.25 1.9 2.65 3.24 2.6 1.31-.05 1.8-.84 3.38-.84 1.56 0 2.02.84 3.39.81 1.4-.02 2.29-1.25 3.13-2.52 1.01-1.44 1.41-2.86 1.43-2.93-.03-.01-2.76-1.06-2.79-4.15zM14.49 4.95c.71-.88 1.21-2.08 1.08-3.29-1.03.05-2.32.71-3.06 1.58-.65.76-1.23 2.01-1.08 3.16 1.16.09 2.34-.57 3.06-1.45z"/></svg>
-              安装 iPhone 版
-              <span class="qr-symbol" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM21 15v3m-6 3h3m3 0h.01"/></svg>
-              </span>
-            </button>
-            <button class="mobile-guide" data-open="udid-guide" aria-haspopup="dialog">安装指南</button>
+  <main id="download">
+    <article id="phone-panel" role="tabpanel" aria-labelledby="iphone">
+      <section class="hero" aria-labelledby="phone-title">
+        <div class="scene">
+          <div class="photo">
+            <img src="assets/court-editorial.jpg" alt="蓝色硬地球场上，球员正在正手击球" width="1122" height="1402" fetchpriority="high">
+            <svg class="trajectory" viewBox="0 0 1122 1402" aria-hidden="true">
+              <path d="M635 551 Q774 448 851 625" stroke="#ffda49" stroke-dasharray="9 9" stroke-width="3" fill="none"/>
+              <ellipse cx="851" cy="625" rx="23" ry="12" stroke="#ffdf52" stroke-width="2" fill="#ffda4933"/>
+              <ellipse cx="851" cy="625" rx="7" ry="4.5" fill="#ffdf52"/>
+            </svg>
           </div>
-          <div class="meta"><span id="current-version" role="status">正在读取版本…</span><a href="history.html" id="updates" hidden>更新内容 <span aria-hidden="true">→</span></a></div>
+          <div class="shade"></div>
         </div>
-        <button class="view-switch" aria-pressed="true" title="显示或隐藏示意线路">
-          <svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/><path class="off" d="m3 3 18 18"/></svg>轨迹示意
+        <div class="shell hero-inner">
+          <div class="copy">
+            <h1 id="phone-title">每个好球，<br>都值得<span>回看。</span></h1>
+            <p class="intro">在 iPhone 上快速分析录像，自动切分回合。<br>选出喜欢的好球，一键导出精彩集锦。</p>
+            <div class="download-block">
+              <div class="actions">
+                <button class="primary" data-open="ios-install" aria-haspopup="dialog" disabled>
+                  <svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.06 12.61c-.03-2.6 2.13-3.86 2.23-3.92-1.22-1.78-3.1-2.03-3.76-2.05-1.58-.17-3.11.94-3.91.94-.82 0-2.06-.92-3.4-.89-1.72.03-3.34 1.03-4.22 2.56-1.83 3.17-.47 7.83 1.28 10.39.88 1.25 1.9 2.65 3.24 2.6 1.31-.05 1.8-.84 3.38-.84 1.56 0 2.02.84 3.39.81 1.4-.02 2.29-1.25 3.13-2.52 1.01-1.44 1.41-2.86 1.43-2.93-.03-.01-2.76-1.06-2.79-4.15zM14.49 4.95c.71-.88 1.21-2.08 1.08-3.29-1.03.05-2.32.71-3.06 1.58-.65.76-1.23 2.01-1.08 3.16 1.16.09 2.34-.57 3.06-1.45z"/></svg>
+                  <span>安装 iPhone 版</span>
+                  <span class="action-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM21 15v3m-6 3h3m3 0h.01"/></svg></span>
+                </button>
+              </div>
+              <div class="meta">
+                <span id="current-version" role="status">正在读取版本…</span>
+                <button data-open="udid-guide" aria-haspopup="dialog">安装指南 <span aria-hidden="true">›</span></button>
+              </div>
+            </div>
+          </div>
+          <button class="view-switch" data-feature="1" data-flight>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>
+            3D 轨迹演示
+          </button>
+        </div>
+      </section>
+      <section id="experience" class="shell features" aria-label="iPhone 功能预览">
+        <button data-feature="0">
+          <svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="4"/><path d="M13 11v10l8-5z"/></svg>
+          <strong>回合剪辑</strong><span>重播回合，微调片段</span>
         </button>
-      </div>
-    </section>
-    <section id="experience" class="shell features" aria-label="功能预览">
-      <button data-feature="0">
-        <svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="4"/><path d="M13 11v10l8-5z"/></svg>
-        <strong>回合剪辑</strong><span>按回合重播，微调起止点</span>
-      </button>
-      <button data-feature="1">
-        <svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="2"/><path d="M2 10h28M2 22h28M16 6v20M9 10v12M23 10v12M9 16h14"/><circle cx="26" cy="13" r="2.8" fill="currentColor" stroke="none"/></svg>
-        <strong>落点分布</strong><span>查看落点与 3D 轨迹</span>
-      </button>
-      <button data-feature="2">
-        <svg viewBox="0 0 32 32"><path d="M3 4v23h26M9 21v-7m7 7V5m7 16V10" stroke-width="2.4"/></svg>
-        <strong>球员统计</strong><span>分开看整场与个人表现</span>
-      </button>
-      <button data-feature="3">
-        <svg viewBox="0 0 32 32"><ellipse cx="20" cy="11.5" rx="8.2" ry="10.8" transform="rotate(43 20 11.5)"/><path d="m3 29 9-9m-3 3 2-9m-2 9 10-2M2 28l2 2m11-19 6 6m-3-9 6 6"/></svg>
-        <strong>球包管理</strong><span>记录球拍、磅数与手感</span>
-      </button>
-    </section>
+        <button data-feature="1">
+          <svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="2"/><path d="M2 10h28M2 22h28M16 6v20M9 10v12M23 10v12M9 16h14"/><circle cx="26" cy="13" r="2.8" fill="currentColor" stroke="none"/></svg>
+          <strong>落点分布</strong><span>查看落点与 3D 轨迹</span>
+        </button>
+        <button data-feature="2">
+          <svg viewBox="0 0 32 32"><path d="M3 4v23h26M9 21v-7m7 7V5m7 16V10" stroke-width="2.4"/></svg>
+          <strong>球员统计</strong><span>分开看整场与个人表现</span>
+        </button>
+        <button data-feature="3">
+          <svg viewBox="0 0 32 32"><ellipse cx="20" cy="11.5" rx="8.2" ry="10.8" transform="rotate(43 20 11.5)"/><path d="m3 29 9-9m-3 3 2-9m-2 9 10-2M2 28l2 2m11-19 6 6m-3-9 6 6"/></svg>
+          <strong>球包管理</strong><span>记录球拍、磅数与手感</span>
+        </button>
+      </section>
+    </article>
+    <article id="mac-panel" role="tabpanel" aria-labelledby="mac" hidden>
+      <section class="hero mac-hero" aria-labelledby="mac-heading">
+        <div class="court-lines" aria-hidden="true"></div>
+        <div class="shell hero-inner">
+          <div class="copy">
+            <h1 id="mac-heading">打过的每一场，<br>随时<span>找回来。</span></h1>
+            <p class="intro">把历年录像、比分和复盘，收进一个比赛库。<br>按日期找比赛，回看整场，细看每个回合。</p>
+            <div class="download-block">
+              <div class="actions">
+                <a class="primary" data-mac-download aria-disabled="true">
+                  <svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.06 12.61c-.03-2.6 2.13-3.86 2.23-3.92-1.22-1.78-3.1-2.03-3.76-2.05-1.58-.17-3.11.94-3.91.94-.82 0-2.06-.92-3.4-.89-1.72.03-3.34 1.03-4.22 2.56-1.83 3.17-.47 7.83 1.28 10.39.88 1.25 1.9 2.65 3.24 2.6 1.31-.05 1.8-.84 3.38-.84 1.56 0 2.02.84 3.39.81 1.4-.02 2.29-1.25 3.13-2.52 1.01-1.44 1.41-2.86 1.43-2.93-.03-.01-2.76-1.06-2.79-4.15zM14.49 4.95c.71-.88 1.21-2.08 1.08-3.29-1.03.05-2.32.71-3.06 1.58-.65.76-1.23 2.01-1.08 3.16 1.16.09 2.34-.57 3.06-1.45z"/></svg>
+                  <span>下载 Mac 版 + Skill</span>
+                  <span class="action-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></span>
+                </a>
+              </div>
+              <div class="meta">
+                <span id="mac-version" role="status">正在读取版本…</span>
+                <button data-open="mac-guide" aria-haspopup="dialog">安装指南 <span aria-hidden="true">›</span></button>
+              </div>
+            </div>
+          </div>
+          <section class="laptop" aria-label="比赛库交互示例">
+            <div class="bezel">
+              <div class="library">
+                <div class="library-bar"><i aria-hidden="true"></i><strong>CourtSide</strong><span>比赛库示例</span></div>
+                <div class="library-content">
+                  <div id="matches" role="group" aria-label="选择示例比赛"></div>
+                  <div class="match">
+                    <div class="match-film">
+                      <div class="still">
+                        <img src="assets/court-editorial.jpg" alt="球场上的回合示意画面" width="1122" height="1402">
+                        <svg class="trajectory" viewBox="0 0 1122 1402" aria-hidden="true">
+                          <path d="M635 551 Q774 448 851 625" stroke="#ffda49" stroke-dasharray="9 9" stroke-width="3" fill="none"/>
+                          <ellipse cx="851" cy="625" rx="23" ry="12" stroke="#ffdf52" stroke-width="2" fill="#ffda4933"/>
+                          <ellipse cx="851" cy="625" rx="7" ry="4.5" fill="#ffdf52"/>
+                        </svg>
+                      </div>
+                      <button class="film-play" data-feature="2" data-flight aria-label="播放 3D 轨迹演示">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 12 8-12 8z" fill="currentColor" stroke="none"/></svg>3D 轨迹
+                      </button>
+                    </div>
+                    <div id="match-details" aria-live="polite"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="base" aria-hidden="true"></div>
+          </section>
+        </div>
+      </section>
+      <section class="shell features" aria-label="Mac 版功能预览">
+        <button id="show-skill" data-feature="0">
+          <span class="skill-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4q.8 8 8 9-7.2 1-8 9-1-8-8-9 7-1 8-9ZM18 1q.4 4 4 5-3.6.8-4 5-.6-4.2-4-5 3.4-1 4-5Z"/></svg>
+            <small class="skill-tag">需搭配 Skill 使用</small>
+          </span>
+          <strong>AI 整理比赛</strong>
+          <span>比分、心得和录像按场归档</span>
+        </button>
+        <button data-feature="1">
+          <svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="4"/><path d="M13 11v10l8-5z"/></svg>
+          <strong>回合剪辑</strong><span>剪辑、加字幕和导出</span>
+        </button>
+        <button data-feature="2">
+          <svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="2"/><path d="M2 10h28M2 22h28M16 6v20M9 10v12M23 10v12M9 16h14"/><circle cx="26" cy="13" r="2.8" fill="currentColor" stroke="none"/></svg>
+          <strong>落点分布</strong><span>多视角查看 3D 轨迹</span>
+        </button>
+        <button data-feature="3">
+          <svg viewBox="0 0 32 32"><path d="M3 4v23h26M9 21v-7m7 7V5m7 16V10" stroke-width="2.4"/></svg>
+          <strong>球员统计</strong><span>回顾整场与个人表现</span>
+        </button>
+      </section>
+    </article>
     <noscript>请启用 JavaScript 查看版本和安装指南。</noscript>
   </main>
   <dialog id="ios-install" aria-labelledby="ios-title">
@@ -96,7 +183,7 @@
   </dialog>
   <dialog id="udid-guide" aria-labelledby="udid-title">
     <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
-    <h2 id="udid-title">安装指南</h2>
+    <h2 id="udid-title">iPhone 安装指南</h2>
     <p>只需在首次安装或换手机时登记设备。已登记的 iPhone 可直接安装。</p>
     <ol class="steps">
       <li><strong>获取设备 UDID</strong>用 iPhone 的 Safari 打开<a href="https://www.pgyer.com/tools/udid" target="_blank" rel="noopener">蒲公英 UDID 工具 ↗</a>，下载描述文件。</li>
@@ -105,9 +192,25 @@
     </ol>
     <button class="secondary" id="guide-done">知道了</button>
   </dialog>
-  <footer class="shell"><span>© CourtSide</span><a href="history.html">iOS 历史版本 ↗</a></footer>
+  <dialog id="mac-guide" aria-labelledby="mac-title">
+    <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+    <h2 id="mac-title">安装 Mac 版和配套 Skill</h2>
+    <p>下载包里有比赛库应用，也有让 AI 帮你整理比赛的 Skill。</p>
+    <ol class="steps">
+      <li><strong>让 AI 帮你安装</strong>在 Codex 或 WorkBuddy 里打开解压后的文件夹，请它按 README.md 安装 CourtSide 和当前工具的 Skill。需要允许 AI 访问本地文件并运行命令。<details><summary>也可以手动安装</summary>双击文件夹里的 InstallCourtSide.command，选择 Codex、WorkBuddy 或两者。</details></li>
+      <li><strong>打开 Mac 版，选好比赛库</strong>从「应用程序」打开 CourtSide 比赛库，选择长期存放录像的目录，或连接已有档案。按系统提示确认访问权限。</li>
+      <li><strong>在聊天里整理比赛</strong>新开本地对话，发截图、聊比赛。通过 Mac 版「AI 入库 → 打开待入库」放入录像，告诉 AI 录像已就绪。核对场次后，Mac 会自动归档并分析。<details><summary>录像会被压缩吗？</summary>只有分辨率超过 1080p 或帧率超过 60 帧时才会询问。选择压缩需本机有 ffmpeg，文件变小且入库校验通过后，原片会移至废纸篓。</details></li>
+    </ol>
+    <p class="test-notice" data-signing-notice hidden>本版本采用本机签名，未经 Apple 公证，macOS 可能会阻止首次打开。<a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener">Apple 安全说明 ↗</a></p>
+    <a class="primary" data-mac-download aria-disabled="true">下载 Mac 版 + Skill</a>
+  </dialog>
+  <footer class="shell"><span>© CourtSide</span><a href="#top">回到顶部 ↑</a></footer>
   <dialog id="preview" aria-labelledby="preview-title">
     <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+    <section id="intake-demo" hidden aria-label="用 AI 整理比赛的对话示例">
+      <div id="workflow" role="group" aria-label="选择对话示例"></div>
+      <div id="conversation" aria-live="polite" aria-atomic="true"></div>
+    </section>
     <div id="demo" aria-hidden="true"></div>
     <div id="flight" hidden>
       <div class="shot-label"><strong></strong>模拟回合</div>
@@ -126,7 +229,8 @@
         <h2 id="preview-title" aria-live="polite"></h2>
         <button id="toggle-flight" aria-controls="flight demo" hidden>播放 3D 轨迹</button>
       </div>
-      <p></p>
+      <p id="feature-description"></p>
+      <button id="intake-guide" class="text-btn" data-open="mac-guide" aria-haspopup="dialog" hidden>如何安装配套 Skill <span>›</span></button>
     </div>
     <div class="pager"><button aria-label="上一项">←</button><span></span><button aria-label="下一项">→</button></div>
   </dialog>

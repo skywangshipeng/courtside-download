@@ -34,7 +34,7 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
-      - name: Generate and validate the iOS release history
+      - name: Generate and validate the iPhone and Mac release histories
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
