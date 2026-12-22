@@ -72,26 +72,53 @@ function element(tag, text, style) {
   return node;
 }
 
-function releaseRow(release) {
+function sizeLabel(bytes) {
+  return Math.round(bytes / 1048576) + ' MB';
+}
+
+function macLink(anchor, release) {
+  const url = new URL(release.downloadURL, location.href);
+  const root = 'https://github.com/skywangshipeng/courtside-download/releases/download/';
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  if (release.preview
+    ? !(local && url.origin === location.origin && release.downloadURL === 'CourtSide-Mac-Intake.zip')
+    : url.href !== root + 'macos-' + release.version + '-build-' + release.build + '/CourtSide-Mac-Intake.zip') {
+    throw new Error('Unexpected package URL');
+  }
+  anchor.href = url.href;
+  anchor.download = 'CourtSide-Mac-Intake.zip';
+  anchor.removeAttribute('aria-disabled');
+  anchor.title = 'Mac 版和配套 Skill · ZIP · ' + sizeLabel(release.bytes);
+}
+
+function releaseRow(release, newest) {
+  const mac = release.platform === 'macos';
   const row = element('li', '', 'release');
-  row.id = 'v' + release.version;
+  row.id = (mac ? 'mac-v' : 'v') + release.version;
   const header = element('div', '', 'release-head');
   const details = element('div');
   const heading = element('h2', 'v' + release.version);
-  if (release === latest) heading.append(element('span', '最新版'));
-  const date = element('time', release.date);
+  if (release.preview) heading.append(element('span', '本地预览'));
+  else if (release === newest) heading.append(element('span', '最新版'));
+  const date = element('time', release.date.replace(/-/g, '.'));
   date.dateTime = release.date;
   const stamp = element('p', 'Build ' + release.build + '  ·  ');
   stamp.append(date);
+  if (mac) stamp.append('  ·  ZIP ' + sizeLabel(release.bytes));
+  if (mac && release.unnotarized) stamp.append('  ·  未公证');
   details.append(heading, stamp);
-  const action = element('button', '安装此版本', release === latest ? 'primary' : 'secondary');
-  action.setAttribute('aria-label', '安装此版本 · ' + versionLabel(release));
-  action.setAttribute('aria-haspopup', 'dialog');
-  action.onclick = () => openInstall(release);
+  const action = element(mac ? 'a' : 'button', mac ? '下载 Mac 版 + Skill' : '安装此版本',
+    release === newest ? 'primary' : 'secondary');
+  action.setAttribute('aria-label', action.textContent + ' · ' + versionLabel(release));
+  if (mac) macLink(action,release);
+  else {
+    action.setAttribute('aria-haspopup','dialog');
+    action.onclick = () => openInstall(release);
+  }
   header.append(details, action);
   row.append(header);
   const notes = element('ul', '', 'notes');
-  notes.id = 'notes-' + release.version;
+  notes.id = 'notes-' + row.id;
   for (const note of release.notes || []) {
     const item = element('li');
     if (note.label) item.append(element('strong', note.label));
@@ -114,35 +141,66 @@ function releaseRow(release) {
   return row;
 }
 
+let iosVersions = [], macVersions = [];
+function renderHistory() {
+  const mac = /^#mac(?:-v[\d.]+)?$/.test(location.hash);
+  document.getElementById('return-download').href = mac ? './#mac' : './#iphone';
+  const visible = mac ? macVersions : iosVersions;
+  document.querySelectorAll('[data-platform]').forEach(link => {
+    if (link.dataset.platform === (mac ? 'mac' : 'ios')) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  document.getElementById('history-guide').dataset.open = mac ? 'mac-guide' : 'udid-guide';
+  document.getElementById('platform-tip').textContent = mac
+    ? '每个版本都附带 Skill，装到 Codex 或 WorkBuddy 后，AI 就能帮你整理比赛。'
+    : '每个版本保留最后一次构建。请用已登记的 iPhone 在 Safari 中安装。';
+  releaseList.replaceChildren(...visible.map(release => releaseRow(release, visible[0])));
+  releaseList.hidden = !visible.length;
+  statusLine.hidden = !!visible.length;
+  if (!visible.length) statusLine.textContent = '暂无可下载版本。';
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.classList.contains('release')) target.scrollIntoView();
+}
+
+function unavailable(line, message) {
+  line.hidden = false;
+  line.textContent = message;
+  const retry = element('button', '重试', 'retry');
+  retry.onclick = loadReleases;
+  line.append(retry);
+}
+
 async function loadReleases() {
   statusLine.hidden = false;
   statusLine.textContent = '正在读取版本…';
+  const macVersion = document.getElementById('mac-version');
   try {
     const response = await fetch('release-history.json', {cache: 'no-cache'});
     if (!response.ok) throw new Error('Release history unavailable');
-    const releases = (await response.json()).filter(r => r.platform === 'ios' && r.manifestURL);
-    if (!releases.length) {
-      statusLine.textContent = '暂无可安装的版本';
-      return;
-    }
-    releases.forEach(installURL);
-    latest = releases[0];
+    const releases = await response.json();
+    iosVersions = releases.filter(r => r.platform === 'ios' && r.manifestURL);
+    macVersions = releases.filter(r => r.platform === 'macos' && r.downloadURL);
+    iosVersions.forEach(installURL);
+    latest = iosVersions[0];
+    const mac = macVersions[0];
+    if (mac) {
+      document.querySelectorAll('[data-mac-download]').forEach(link => macLink(link, mac));
+      document.querySelectorAll('[data-signing-notice]').forEach(item => item.hidden = !(mac.preview || mac.unnotarized));
+      document.querySelector('#mac-guide .primary').textContent = '下载 Mac 版 + Skill · ' + sizeLabel(mac.bytes);
+    } else document.querySelector('#mac-guide .primary').textContent = '暂无可下载版本';
     if (currentVersion) {
-      chooseRelease(latest);
-      currentVersion.textContent = versionLabel(latest);
-      document.getElementById('updates').hidden = false;
-      document.querySelector('[data-open="ios-install"]').disabled = false;
+      currentVersion.textContent = latest ? 'v' + latest.version : '暂无可安装的版本';
+      document.querySelector('[data-open="ios-install"]').disabled = !latest;
+      macVersion.textContent = mac ? 'v' + mac.version + (mac.preview ? ' 预览版' : mac.unnotarized ? ' · 未公证' : '') : '暂无可下载版本';
     } else {
-      releaseList.replaceChildren(...releases.map(releaseRow));
-      releaseList.hidden = false;
-      statusLine.hidden = true;
-      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      renderHistory();
+      window.onhashchange = renderHistory;
     }
-  } catch {
-    statusLine.textContent = '暂时无法读取版本。';
-    const retry = element('button', '重新加载', 'retry');
-    retry.onclick = loadReleases;
-    statusLine.append(retry);
+  } catch (error) {
+    unavailable(statusLine, '暂时无法读取版本。');
+    if (macVersion) unavailable(macVersion, '暂时无法读取版本。');
+    console.error(error);
   }
 }
+
 loadReleases();

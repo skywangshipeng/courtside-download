@@ -1,10 +1,5 @@
+import { showExample } from "./intake-example.js?v=8";
 import { setupFlight } from './flight.js?v=2';
-
-const toggle = document.querySelector('.view-switch');
-toggle.onclick = () => {
-  const hidden = document.querySelector('.scene').classList.toggle('no-path');
-  toggle.setAttribute('aria-pressed', String(!hidden));
-};
 
 const flight = setupFlight();
 const previews = [
@@ -71,25 +66,60 @@ function showFlight(enabled) {
 toggleFlight.onclick = () => showFlight(!demo.hidden);
 
 let index = 0;
+const macDescriptions = [
+  '从整场录像中选中一个回合，拖动胶片两端调整起止位置。在画面上添加字幕，导出单个回合或好球集锦。',
+  '回看时对照击球点和落点，也可以切换视角查看根据录像估算的 3D 轨迹，观察球的飞行路线。',
+  '把视频和统计放在一起，回看那些长回合。关联球员后，还可以分别查看每个人的击球数据。'
+];
+const macPreviews = [
+  {
+    title: 'AI 整理比赛',
+    intake: true,
+    description: '在 Codex 或 WorkBuddy 里发截图、聊比赛。Mac 版配套的 Skill 会把每场的比分、心得和录像配好。你确认后，Mac 会保存比赛档案，自动分析回合。'
+  },
+  ...macDescriptions.map((description, i) => ({...previews[i], description}))
+];
+const intake = preview.querySelector('#intake-demo');
+const intakeGuide = preview.querySelector('#intake-guide');
+let features = previews;
+
 function showFeature(n) {
-  index = (n + previews.length) % previews.length;
-  const feature = previews[index];
+  index = (n + features.length) % features.length;
+  const feature = features[index];
   showFlight(false);
   toggleFlight.hidden = !feature.hasFlight;
-  demo.innerHTML = `<svg class="illustration" viewBox="0 0 440 240">${feature.art}</svg>`;
-  preview.querySelector('h2').textContent = feature.title;
-  preview.querySelector('p').textContent = feature.description;
-  preview.querySelector('.pager span').textContent = `功能示意　${index + 1} / ${previews.length}`;
+  intake.hidden = intakeGuide.hidden = !feature.intake;
+  demo.hidden = !!feature.intake;
+  if (feature.intake) showExample();
+  else demo.innerHTML = `<svg class="illustration" viewBox="0 0 440 240">${feature.art}</svg>`;
+  preview.querySelector('#preview-title').textContent = feature.title;
+  preview.querySelector('#feature-description').textContent = feature.description;
+  preview.querySelector('.pager span').textContent = `功能示意　${index + 1} / ${features.length}`;
+  preview.scrollTop = 0;
 }
+
 document.querySelectorAll('[data-feature]').forEach(button => {
   button.setAttribute('aria-haspopup', 'dialog');
   button.onclick = event => {
     event.preventDefault();
+    features = button.closest('#mac-panel') ? macPreviews : previews;
     showFeature(Number(button.dataset.feature));
+    if (button.hasAttribute('data-flight')) showFlight(true);
     preview.showModal();
   };
 });
-preview.onclose = flight.stop;
+
+// Older links to the long-form guide now open the same Mac feature dialog.
+function openLinkedFeature() {
+  if (location.hash === '#skill') document.getElementById('show-skill').click();
+  else if (preview.open) preview.close();
+}
+window.addEventListener('hashchange', openLinkedFeature);
+openLinkedFeature();
+preview.onclose = () => {
+  flight.stop();
+  if (location.hash === '#skill') history.replaceState(null, '', '#mac');
+};
 steps[0].onclick = () => showFeature(index - 1);
 steps[1].onclick = () => showFeature(index + 1);
 preview.onkeydown = event => {
